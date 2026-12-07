@@ -7,6 +7,13 @@ and this project aims to follow [Semantic Versioning](https://semver.org/spec/v2
 
 ## [Unreleased]
 
+- Upstream-proxy mode: `Observation/$lastn` and `Observation/$stats` are
+  answered from the upstream server. They read only the local store before and
+  returned an empty result. `$lastn` is forwarded; `$stats` searches and
+  aggregates, and refuses (422) a result over 999 Observations. Redaction,
+  AuditEvent and tenant checks are unchanged.
+- Example: HealthClaw Guardrails in front of WSO2 FHIR Server 2.2.0
+  (`examples/wso2-fhir-server-healthclaw-guardrails`).
 - Engine: the run queue's routes (`/command-center/api/runs`) and tables,
   and the conversation tables, are registered by the core, not by
   `bundled_extensions.py`. An out-of-tree extension that still registers
